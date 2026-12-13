@@ -41,7 +41,7 @@ const SocialLinksSection: React.FC = () => {
         </a>
 
         <a
-          href="https://youtube.com/@abdiwlwilsn"
+          href="https://youtube.com/@abdielwilsn"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2.5 opacity-40 dark:opacity-60 hover:opacity-100 hover:text-[#FF0000] transition-all group"
@@ -57,35 +57,15 @@ const SocialLinksSection: React.FC = () => {
         </a>
 
         <a
-          href="https://instagram.com/abdielwilsn"
+          href="https://linkedin.com/in/abdielwilsn"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2.5 opacity-40 dark:opacity-60 hover:opacity-100 hover:text-[#E1306C] transition-all group"
+          aria-label="LinkedIn"
+          className="flex items-center gap-2.5 opacity-40 dark:opacity-60 hover:opacity-100 hover:text-[#0A66C2] transition-all group"
         >
-          <svg
-            className="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.326 3.608 1.301.975.975 1.239 2.242 1.301 3.608.058 1.266.069 1.646.069 4.85s-.012 3.584-.069 4.85c-.062 1.366-.326 2.633-1.301 3.608-.975.975-2.242 1.239-3.608 1.301-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.069c-1.366-.062-2.633-.326-3.608-1.301-.975-.975-1.239-2.242-1.301-3.608-.058-1.266-.069-1.646-.069-4.85s.012-3.584.069-4.85c.062-1.366.326-2.633 1.301-3.608.975-.975 2.242-1.239 3.608-1.301 1.266-.058 1.646-.069 4.85-.069zM12 0C8.741 0 8.332.014 7.052.072 5.775.131 4.905.333 4.14 1.098.333 4.905.131 5.775.072 7.052.014 8.332 0 8.741 0 12s.014 3.668.072 4.948c.059 1.277.261 2.147 1.026 2.912.776.776 1.646.978 2.923 1.037C8.332 20.986 8.741 21 12 21s3.668-.014 4.948-.072c1.277-.059 2.147-.261 2.912-1.026.776-.776.978-1.646 1.037-2.923.058-1.28.072-1.689.072-4.948s-.014-3.668-.072-4.948c-.059-1.277-.261-2.147-1.026-2.912C19.145.333 18.275.131 17 0.072 16.668.014 16.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+          <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
           </svg>
-          {/* <span className="text-sm font-medium">Instagram</span> */}
-        </a>
-
-        <a
-          href="https://tiktok.com/@abdielwilsn"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2.5 opacity-40 dark:opacity-60 hover:opacity-100 hover:text-[#FF0050] transition-all group"
-        >
-          <svg
-            className="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12.53.02C13.84.02 15.14 0 16.44 0c.08 1.53.63 3.09 1.81 4.17 1.26 1.11 2.96 1.52 4.75 1.51v4.36c-1.81.01-3.62-.38-5.05-1.38-.97-.68-1.68-1.75-2.07-2.92v10.07c0 2.69-1.5 5.05-3.94 6.26-2.44 1.21-5.57.78-7.47-1.11-1.9-1.89-2.4-4.98-1.29-7.35 1.11-2.37 3.6-3.93 6.17-3.7v4.43c-.84-.07-1.67.28-2.24.88-.57.6-.85 1.41-.77 2.22.08.81.52 1.54 1.22 2.04.7.5 1.58.74 2.45.67.87-.07 1.68-.4 2.27-1 .59-.6.88-1.41.81-2.22V.02z" />
-          </svg>
-          {/* <span className="text-sm font-medium">TikTok</span> */}
         </a>
       </div>
     </section>

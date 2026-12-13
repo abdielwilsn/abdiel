@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 interface Experience {
   id: string;
@@ -12,57 +12,60 @@ interface Experience {
 
 interface ExperienceSectionProps {
   experiences: Experience[];
+  initialCount?: number;
 }
 
-const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experiences }) => {
+const ExperienceSection: React.FC<ExperienceSectionProps> = ({
+  experiences,
+  initialCount = 5,
+}) => {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? experiences : experiences.slice(0, initialCount);
+
   return (
     <section className="space-y-6">
       <h2 className="text-2xl font-bold tracking-tight">Experience</h2>
-      <div className="overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory flex gap-6 md:gap-8">
-        {experiences.map((exp) => (
-          <div
-            key={exp.id}
-            className="w-[300px] md:w-[440px] flex-shrink-0 snap-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl transition-all hover:scale-[1.03] hover:shadow-lg hover:border-primary/50 duration-300"
-          >
-            <div className="flex flex-col h-full">
-              <div className="flex justify-between items-start gap-4 mb-4">
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-semibold break-words">{exp.role}</h3>
-                  {exp.href ? (
-                    <a
-                      href={exp.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline text-sm mt-1 inline-block break-words"
-                    >
-                      {exp.company}
-                    </a>
-                  ) : (
-                    <p className="text-sm opacity-80 mt-1 break-words">{exp.company}</p>
-                  )}
-                </div>
-                <div className="text-right text-sm opacity-70 whitespace-nowrap flex-shrink-0">
-                  {exp.period}
-                  {exp.location && (
-                    <span className="block text-xs opacity-50">
-                      {exp.location}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {exp.description && (
-                <p className="text-sm opacity-80 leading-relaxed mt-auto break-words line-clamp-4">
-                  {exp.description}
-                </p>
-              )}
+      <ol className="relative border-l border-gray-200 dark:border-gray-800 ml-1.5 space-y-8">
+        {visible.map((exp, i) => (
+          <li key={exp.id} className="pl-6 relative">
+            <span
+              className={`absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full ring-4 ring-white dark:ring-[#050505] ${
+                i === 0 ? "bg-emerald-500" : "bg-gray-300 dark:bg-gray-600"
+              }`}
+            />
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 className="font-semibold">
+                {exp.role}
+                <span className="font-normal opacity-60"> · </span>
+                {exp.href && exp.href !== "#" ? (
+                  <a
+                    href={exp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-normal text-emerald-700 dark:text-emerald-400 hover:underline"
+                  >
+                    {exp.company}
+                  </a>
+                ) : (
+                  <span className="font-normal opacity-80">{exp.company}</span>
+                )}
+              </h3>
+              <span className="text-xs opacity-50 whitespace-nowrap">{exp.period}</span>
             </div>
-          </div>
+            {exp.description && (
+              <p className="mt-2 text-sm opacity-70 leading-relaxed">{exp.description}</p>
+            )}
+          </li>
         ))}
-      </div>
-      <p className="text-xs text-center opacity-50 dark:opacity-70 md:hidden">
-        Swipe to explore →
-      </p>
+      </ol>
+      {experiences.length > initialCount && (
+        <button
+          onClick={() => setShowAll(!showAll)}
+          className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline"
+        >
+          {showAll ? "Show less" : `Show all ${experiences.length} roles`}
+        </button>
+      )}
     </section>
   );
 };

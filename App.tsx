@@ -1,16 +1,12 @@
 import React, { useState, useEffect, createContext, useContext } from "react";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import TreeBackground from "./components/TreeBackground";
 import Home from "./pages/Home";
 import Posts from "./pages/Posts";
 import PostDetail from "./pages/PostDetail";
 import Projects from "./pages/Projects";
 import Talks from "./pages/Talks";
-import Photos from "./pages/Photos";
-import Media from "./pages/Media";
-import Use from "./pages/Use";
 import Now from "./pages/Now";
 import Categories from "./pages/Categories";
 import CategoryFilter from "./pages/CategoryFilter";
@@ -34,6 +30,7 @@ import {
 } from "./data";
 import { POSTS } from "./utils/posts";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 
 interface DataContextType {
   homeData: HomeData;
@@ -87,7 +84,6 @@ const App: React.FC = () => {
             isDark ? "dark" : "light"
           } relative flex flex-col`}
         >
-          <TreeBackground />
           <Navbar isDark={isDark} toggleTheme={toggleTheme} />
 
           <div className="max-w-3xl mx-auto px-6 pb-12 md:pb-24 w-full relative z-10 flex-grow">
@@ -104,15 +100,13 @@ const App: React.FC = () => {
                 />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/talks" element={<Talks />} />
-                <Route path="/photos" element={<Photos />} />
-                <Route path="/media" element={<Media />} />
-                <Route path="/use" element={<Use />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <Footer />
           </div>
           <SpeedInsights />
+          <Analytics />
         </div>
       </Router>
     </DataContext.Provider>
@@ -120,17 +114,3 @@ const App: React.FC = () => {
 };
 
 export default App;
-
-
-
-// <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4700530184261512"
-//      crossorigin="anonymous"></script>
-// <ins class="adsbygoogle"
-//      style="display:block"
-//      data-ad-format="fluid"
-//      data-ad-layout-key="-fb+5w+4e-db+86"
-//      data-ad-client="ca-pub-4700530184261512"
-//      data-ad-slot="1557802205"></ins>
-// <script>
-//      (adsbygoogle = window.adsbygoogle || []).push({});
-// </script>

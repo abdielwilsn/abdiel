@@ -2,10 +2,8 @@ import React from "react";
 import { useData } from "../App";
 import HeroSection from "../components/HeroSection";
 import AffiliationsSection from "../components/AffiliationsSection";
-import ProjectsSection from "../components/ProjectsSection";
 import AboutSection from "../components/AboutSection";
 import SocialLinksSection from "../components/SocialLinksSection";
-import ContactSection from "../components/ContactSection";
 
 const Home: React.FC = () => {
   const { homeData } = useData();
@@ -18,15 +16,13 @@ const Home: React.FC = () => {
         affiliations={homeData.affiliations}
         coreTeam={homeData.coreTeam}
         creatorOf={homeData.creatorOf}
+        volunteering={homeData.volunteering}
       />
-
-      {/* <ProjectsSection projects={homeData.createdProjects} /> */}
 
       <AboutSection />
 
       <SocialLinksSection />
 
-      <ContactSection />
     </div>
   );
 };

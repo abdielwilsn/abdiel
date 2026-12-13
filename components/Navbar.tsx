@@ -96,26 +96,25 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
   };
 
   return (
-    <nav className="w-full px-6 py-4 md:px-12 lg:px-20 relative z-50 flex items-center justify-between">
+    <nav className="sticky top-0 z-50 w-full border-b border-gray-100 dark:border-gray-900 bg-white/75 dark:bg-[#050505]/75 backdrop-blur-md">
+      <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
       {/* Logo + Search */}
-      <div className="flex items-center gap-6 md:gap-8">
+      <div className="flex items-center gap-4">
         <NavLink to="/" className="group flex items-center select-none">
-          <div className="font-signature text-2xl md:text-3xl flex gap-0.5 opacity-80 group-hover:opacity-100 transition-opacity">
-            <span className="inline-block animate-letter-1">a</span>
-            <span className="inline-block animate-letter-2">j</span>
-            <span className="inline-block animate-letter-3">w</span>
-          </div>
+          <span className="text-lg md:text-xl font-semibold tracking-tight opacity-90 group-hover:opacity-100 transition-opacity">
+            abdiel<span className="text-emerald-500">.</span>
+          </span>
         </NavLink>
 
         {/* Search Bar - Desktop only */}
         <div ref={searchRef} className="relative hidden md:block">
           <div
             className={`
-              flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all border
+              flex items-center gap-2 px-2.5 py-1 rounded-full transition-all border
               ${
                 isSearchOpen
-                  ? "w-64 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 shadow-sm"
-                  : "w-40 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800"
+                  ? "w-48 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 shadow-sm"
+                  : "w-28 border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700"
               }
             `}
           >
@@ -226,16 +225,20 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
       </div>
 
       {/* Desktop Nav Links + Action Icons */}
-      <div className="flex items-center gap-6 md:gap-8">
+      <div className="flex items-center gap-3">
         {/* Text Nav Links - Hidden on mobile */}
-        <div className="hidden sm:flex items-center gap-5 md:gap-7 mr-2">
+        <div className="hidden sm:flex items-center gap-0.5 p-1 rounded-full bg-gray-100/80 dark:bg-gray-900/80">
           {navLinks.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               className={({ isActive }) => `
-                text-[13px] tracking-wide transition-opacity hover:opacity-100
-                ${isActive ? "opacity-100 font-medium" : "opacity-50"}
+                px-3 py-1 rounded-full text-[13px] transition-all
+                ${
+                  isActive
+                    ? "bg-white dark:bg-gray-800 shadow-sm font-medium text-gray-900 dark:text-white"
+                    : "opacity-60 hover:opacity-100"
+                }
               `}
             >
               {item.label}
@@ -244,92 +247,17 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
         </div>
 
         {/* Action Icons - Always visible */}
-        <div className="flex items-center gap-3 md:gap-4">
-          <NavLink
-            to="/media"
-            className="p-1 opacity-50 hover:opacity-100 transition-opacity"
-            title="Podcast"
-          >
-            <svg
-              className="w-[18px] h-[18px]"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-              />
-            </svg>
-          </NavLink>
-
-          <NavLink
-            to="/photos"
-            className="p-1 opacity-50 hover:opacity-100 transition-opacity"
-            title="Photos"
-          >
-            <svg
-              className="w-[18px] h-[18px]"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-              />
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-              />
-            </svg>
-          </NavLink>
-
-          <NavLink
-            to="/use"
-            className="p-1 opacity-50 hover:opacity-100 transition-opacity"
-            title="Tools"
-          >
-            <svg
-              className="w-[18px] h-[18px]"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-              />
-            </svg>
-          </NavLink>
-
+        <div className="flex items-center gap-2">
           <a
-            href="https://bsky.app"
+            href="https://linkedin.com/in/abdielwilsn"
             target="_blank"
             rel="noopener noreferrer"
             className="p-1 opacity-50 hover:opacity-100 transition-opacity"
-            title="Social"
+            title="LinkedIn"
+            aria-label="LinkedIn"
           >
-            <svg
-              className="w-[18px] h-[18px]"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
+            <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
             </svg>
           </a>
 
@@ -339,6 +267,7 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
             rel="noopener noreferrer"
             className="p-1 opacity-50 hover:opacity-100 transition-opacity"
             title="GitHub"
+            aria-label="GitHub"
           >
             <svg
               className="w-[18px] h-[18px]"
@@ -424,6 +353,8 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
         </div>
       </div>
 
+      </div>
+
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div
@@ -464,7 +395,7 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
                     text-lg py-2 transition-colors
                     ${
                       isActive
-                        ? "text-blue-600 dark:text-blue-400 font-medium"
+                        ? "text-emerald-700 dark:text-emerald-400 font-medium"
                         : "text-gray-700 dark:text-gray-300"
                     }
                   `}

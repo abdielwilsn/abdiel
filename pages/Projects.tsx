@@ -1,43 +1,35 @@
-
-import React from 'react';
-import { useData } from '../App';
+import React from "react";
+import { useData } from "../App";
+import ProjectCard from "../components/ProjectCard";
 
 const Projects: React.FC = () => {
   const { projects } = useData();
+  const sorted = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
   return (
     <div className="space-y-12">
       <header>
         <h1 className="text-3xl font-bold mb-2">Projects</h1>
-        <p className="opacity-50 dark:opacity-70">Collection of tools and libraries I have built.</p>
+        <p className="opacity-60 dark:opacity-70">
+          Products, tools and libraries I have built, from production platforms to open-source experiments.
+        </p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {projects.map((project) => (
-          <a
-            key={project.id}
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600  transition-all group"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-medium">{project.name}</h3>
-              {project.github && (
-                <span className="text-xs opacity-30 dark:opacity-50 group-hover:opacity-60 dark:group-hover:opacity-80 transition-opacity">
-                  {project.github.includes('/') ? project.github.split('/')[1] : project.github}
-                </span>
-              )}
-            </div>
-            <p className="text-sm opacity-50 dark:opacity-70 line-clamp-2 leading-relaxed">
-              {project.description}
-            </p>
-          </a>
+        {sorted.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
 
-      <section className="pt-12 text-center opacity-40 dark:opacity-60 italic text-sm">
-        <p>And many more experiments on my GitHub...</p>
+      <section className="pt-4 text-center">
+        <a
+          href="https://github.com/abdielwilsn"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm opacity-60 hover:opacity-100 underline underline-offset-4 transition-opacity"
+        >
+          More on GitHub →
+        </a>
       </section>
     </div>
   );

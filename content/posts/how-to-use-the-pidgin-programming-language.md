@@ -1,6 +1,6 @@
 ---
 id: 68e4e85b-8022-4ca9-b6d1-f7fff8f5a0be
-title: How to use the Pidign Programming Language
+title: How to use the Pidgin Programming Language
 date: Wed Dec 31 2025
 duration: 5 min
 categories: Programming

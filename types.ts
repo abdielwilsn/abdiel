@@ -5,6 +5,8 @@ export interface Project {
   link: string;
   github?: string;
   icon?: string;
+  tags?: string[];
+  featured?: boolean;
 }
 
 export interface Post {
@@ -37,6 +39,8 @@ export interface BadgeItem {
   id: string;
   label: string;
   href: string;
+  image?: string; // small logo URL shown before the label
+  emoji?: string; // used when there is no logo
 }
 
 export interface Photo {
@@ -87,6 +91,7 @@ export interface HomeData {
   affiliations: BadgeItem[];
   coreTeam: BadgeItem[];
   creatorOf: BadgeItem[];
+  volunteering?: BadgeItem[];
   createdProjects: BadgeItem[];
   experiences: Experience[];
   certifications: Certification[];

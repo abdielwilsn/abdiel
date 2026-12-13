@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useData } from '../App';
 import { marked } from 'marked';
-import AdSlot from '../components/AdSlot';
 import { getPostSlug } from '../utils/slugify';
 
 const PostDetail: React.FC = () => {
@@ -11,7 +10,16 @@ const PostDetail: React.FC = () => {
   const navigate = useNavigate();
   const { posts } = useData();
   // Find post by slug or id (for backwards compatibility)
-  const post = posts.find(p => getPostSlug(p) === slug || p.id === slug);
+  // Old addresses from before the post files were renamed
+  const OLD_SLUGS: Record<string, string> = {
+    'scaling-laravel-to-100k-requests-per-second-a-complete-erformance-guide': 'scaling-laravel-to-100k-requests-per-second-a-complete-performance-guide',
+    'how-to-use-the-pidign-programming-language': 'how-to-use-the-pidgin-programming-language',
+    'the-journeyfrom-developer-to-senior-engineer-more-than-just-code': 'the-journey-from-developer-to-senior-engineer-more-than-just-code',
+    'php-memory-management-explained-simply–a-beginner-friendly-guide': 'php-memory-management-explained-simply-a-beginner-friendly-guide',
+    'teaching_devs_in_the_age_of_ai': 'teaching-devs-in-the-age-of-ai',
+  };
+  const wanted = (slug && OLD_SLUGS[decodeURIComponent(slug)]) || slug;
+  const post = posts.find(p => getPostSlug(p) === wanted || p.id === wanted);
   const [htmlContent, setHtmlContent] = useState<string>('');
 
   useEffect(() => {
@@ -82,7 +90,6 @@ const PostDetail: React.FC = () => {
       )}
 
       {/* AdSense Placement */}
-      <AdSlot />
 
       <footer className="mt-16 pt-8 border-t border-gray-100 dark:border-gray-800">
         <Link 
